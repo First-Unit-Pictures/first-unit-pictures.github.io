@@ -32,12 +32,7 @@
 <header class="nav nav--solid" id="nav">
   <div class="nav__inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="First Unit Pictures — home">
-      <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
-        <circle cx="14" cy="14" r="12.6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
-        <circle cx="14" cy="14" r="7.4" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="14" cy="14" r="2.4" fill="currentColor"/>
-        <path d="M14 1.4v5M14 21.6v5M1.4 14h5M21.6 14h5" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
-      </svg>
+      <img class="brand__mark" src="{{ '/assets/logo-light.svg' | relative_url }}" alt="" width="613" height="370">
       <span class="brand__type">
         <strong>First Unit</strong>
         <em>Pictures</em>
@@ -104,7 +99,7 @@
 <footer class="footer">
   <div class="footer__bottom" style="margin-top:0;border-top:0;padding-top:0">
     <p>© <span id="year">2026</span> First Unit Pictures. All rights reserved.</p>
-    <p><a href="{{ '/' | relative_url }}">firstunit.pictures</a> · London · Los Angeles · Lisbon</p>
+    <p><a href="{{ '/' | relative_url }}">firstunit.pictures</a> · <a href="https://youtube.com/@FirstUnitPictures" target="_blank" rel="noopener">YouTube</a> · London · Los Angeles · Lisbon</p>
   </div>
 </footer>
 

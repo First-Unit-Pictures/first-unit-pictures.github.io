@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 613 370" role="img" aria-label="First Unit Pictures">
+  <!-- Same mark for dark backgrounds: the black stem becomes light -->
+  <path fill="#d6241f" d="M0 0h217l-58 58H59v254h168v58H0z"/>
+  <path fill="#d6241f" d="M384 0h229v370H384v-58h171V58H384z"/>
+  <path fill="#f4f4f2" d="M299 0h60v370h-60z"/>
+  <path fill="#d6241f" d="M277 0h22v370h-22zM232 58 290 0h22l-58 58z"/>
+</svg>

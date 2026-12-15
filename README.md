@@ -16,15 +16,16 @@ Domain: `https://firstunit.pictures` · Contact: `info@firstunit.pictures`
 .
 ├── index.html                 the whole page (single page, section anchors)
 ├── _config.yml                site settings + "every post uses the post layout"
-├── _posts/
-│   └── 2026-12-15-ash-country-wraps-principal-photography.md
+├── _posts/                    10 journal entries (one markdown file each)
 ├── _layouts/
 │   └── post.html              the page a journal entry is rendered into
 ├── .github/workflows/pages.yml  build + deploy on every push to main
 ├── assets/
 │   ├── style.css              all styling, design tokens at the top
-│   ├── app.js                 nav state, scroll reveals, counters, brief form
-│   ├── favicon.svg            browser icon
+│   ├── app.js                 nav state, scroll reveals, counters, menu, year
+│   ├── favicon.svg            browser icon (logo mark on a white tile)
+│   ├── logo.svg               logo for light backgrounds
+│   ├── logo-light.svg         logo for dark backgrounds (used by the site)
 │   └── img/
 │       ├── work-01.svg        still — The Longest Night
 │       ├── work-02.svg        still — Ash Country
@@ -92,8 +93,8 @@ Drop a markdown file in `_posts/`. The name **must** start with the date, and th
 the name becomes the URL:
 
 ```
-_posts/2026-12-15-ash-country-wraps-principal-photography.md
-     └── date ──┘└── slug → /journal/ash-country-wraps-principal-photography/
+_posts/2026-12-10-the-last-ten-days-of-a-mix.md
+     └── date ──┘└── slug → /journal/the-last-ten-days-of-a-mix/
 ```
 
 `_posts/any-title-datetime.md` will **not** be picked up — Jekyll only reads
@@ -104,16 +105,16 @@ The file starts with front matter, then ordinary markdown:
 
 ```markdown
 ---
-title: Ash Country wraps principal photography in Morocco
-date: 2026-12-15 09:00:00 +0000
+title: "Ash Country: six hours of television in nineteen days"
+date: 2026-10-08 09:00:00 +0000
 category: Production
-summary: Nineteen shoot days, three units and one sandstorm.
+summary: "Three units, one sandstorm and a convoy that never stopped moving."
 ---
 
-Nineteen shoot days across three units is not a long schedule for six hours
-of television.
+Twenty-six weeks of prep, nineteen days of principal photography, three units and one
+sandstorm.
 
-## What the desert taught us
+## A schedule built around light, not pages
 
 - Two days lost to a sandstorm
 - One location abandoned, replaced with a better one
@@ -150,7 +151,8 @@ Almost everything is text inside `index.html`, in the same order it appears on t
 | Section | What to look for |
 |---|---|
 | Nav, buttons | `header.nav` |
-| Hero headline, intro, brief form placeholder | `section.hero` |
+| Hero headline, intro, format links | `section.hero` |
+| Production slate card (titles, status, progress %) | `section.hero .slate` |
 | Scrolling credit strip | `.marquee__track` |
 | Statement / orb | `section.statement` |
 | Six capability cards | `section#capabilities .bento` |
@@ -178,10 +180,16 @@ with the repo, need no network, and will not break. To use real film stills inst
 For the studio image, the target ratio is 4:5 on desktop and 16:10 on mobile
 (`object-fit: cover` handles the crop).
 
-### Adding a showreel
+### YouTube channel and showreel
 
-The tiles currently open an email draft to request a screener, because a static site
-has no video to play. When you have a reel:
+The official channel is [`youtube.com/@FirstUnitPictures`](https://youtube.com/@FirstUnitPictures).
+It is linked from the "Watch on YouTube" button in the Selected work section, from the
+footer, from every journal post, and from several posts in `_posts/`. If the handle ever
+changes, search the repo for `@FirstUnitPictures` (it appears in `index.html`,
+`_layouts/post.html` and the posts) and replace it.
+
+The work tiles themselves still open an email draft to request a screener, because a
+static site has no embedded video. When you have a reel to play inline:
 
 - Vimeo / YouTube: replace the `<a class="tile">` wrapper with your embed, or have the
   play button open the link in a new tab (`target="_blank" rel="noopener"`).
@@ -190,20 +198,22 @@ has no video to play. When you have a reel:
 
 ## 6. How the interactive parts work
 
-- **Brief form** — no backend and no third-party service. On submit it builds a
-  `mailto:` link with the project type and text and opens the visitor's mail client.
-  That is deliberate: nothing to break, nothing to get spammed, no data stored.
-  To use a form service instead, point the `<form action="…">` at it and remove the
-  `submit` handler in `assets/app.js`.
+- **No forms, no backend.** Every call to action is a `mailto:`, `tel:` or link to the
+  YouTube channel — nothing to break, nothing to get spammed, no data stored.
+- **Hero production slate** — pure HTML/CSS. Progress bars animate when the card is
+  revealed (`.slate.is-in`) and each row carries its own `--p` percentage and `--d`
+  delay; edit the three `<li>` rows in `index.html` to change titles, status or progress.
 - **Reveal animations** — `IntersectionObserver`; elements start visible if the visitor
-  prefers reduced motion, or if JS fails entirely (progressive enhancement).
+  prefers reduced motion, or if JS fails entirely (progressive enhancement). The CSS-only
+  process timeline and card hover effects use modern scroll-driven animations where
+  supported and fall back to a plain static state.
 - **Counters** — animate once when scrolled into view.
 - **Scroll progress bar**, sticky nav, mobile menu, card hover spotlight — small vanilla
   JS, no libraries.
 
 ## 7. Accessibility & performance notes
 
-- Semantic landmarks, labelled form controls, visible focus rings, skip link.
+- Semantic landmarks, labelled controls, visible focus rings, skip link.
 - `prefers-reduced-motion` disables every animation and hides the film-grain overlay.
 - Images use `loading="lazy"` below the fold; the page is a single HTML file plus one
   CSS and one JS request.

@@ -94,51 +94,6 @@
     });
   });
 
-  /* ---------- project type segmented control ---------- */
-  var type = "Feature film";
-  document.querySelectorAll(".seg__opt").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      document.querySelectorAll(".seg__opt").forEach(function (b) {
-        b.classList.remove("is-on");
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.classList.add("is-on");
-      btn.setAttribute("aria-pressed", "true");
-      type = btn.getAttribute("data-type");
-    });
-    btn.setAttribute("aria-pressed", btn.classList.contains("is-on") ? "true" : "false");
-  });
-
-  /* ---------- brief form -> mail client ---------- */
-  var form = document.getElementById("brief");
-  var field = document.getElementById("briefText");
-  var note = document.getElementById("briefNote");
-  var EMAIL = "info@firstunit.pictures";
-
-  if (form) form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var body = field.value.trim();
-    if (!body) {
-      note.textContent = "Add a line or two about the project first.";
-      field.focus();
-      return;
-    }
-    var subject = "Project enquiry — " + type;
-    var href = "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body + "\n\n—\nSent from firstunit.pictures");
-    note.textContent = "Opening your mail client…";
-    window.location.href = href;
-  });
-
-  /* ---------- attach button ---------- */
-  var attachBtn = document.getElementById("attachBtn");
-  if (attachBtn) attachBtn.addEventListener("click", function () {
-    window.location.href = "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent("Material for review — First Unit Pictures") +
-      "&body=" + encodeURIComponent("Please attach your script, deck or reference reel to this email.\n\n");
-  });
-
   /* ---------- year ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
