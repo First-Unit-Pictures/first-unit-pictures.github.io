@@ -1322,6 +1322,235 @@ textarea { font: inherit; }
 }
 
 /* ============================================================
+   JOURNAL
+   ============================================================ */
+.section--journal { padding-top: 60px; padding-bottom: 80px; }
+
+.journal {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 250px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, .04), transparent 60%),
+    var(--panel);
+  transition: border-color .35s, transform .5s var(--ease), background .35s;
+}
+.post-card:hover { border-color: var(--line-2); transform: translateY(-3px); }
+
+.post-card__meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--dim);
+}
+.post-card__cat { color: var(--accent-2); }
+.post-card__cat:empty { display: none; }
+.post-card__meta time::before { content: "·"; margin-right: 10px; color: var(--dim); }
+.post-card__cat:empty + time::before { content: none; }
+
+.post-card h3 {
+  font-size: 1.16rem;
+  font-weight: 550;
+  line-height: 1.28;
+  letter-spacing: -.024em;
+  text-wrap: balance;
+  transition: color .25s;
+}
+.post-card:hover h3 { color: #fff; }
+
+.post-card p {
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.post-card__more {
+  margin-top: auto;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding-top: 6px;
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--dim);
+  transition: color .25s;
+}
+.post-card__more svg { width: 14px; height: 14px; transition: transform .35s var(--ease); }
+.post-card:hover .post-card__more { color: var(--accent); }
+.post-card:hover .post-card__more svg { transform: translateX(4px); }
+
+.journal__empty {
+  padding: 34px 28px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--line-2);
+  background: rgba(255, 255, 255, .015);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 620px;
+}
+.journal__empty code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .06);
+  color: #ffd9b3;
+}
+
+/* ============================================================
+   POST PAGE
+   ============================================================ */
+.nav--solid {
+  background: rgba(8, 8, 10, .82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom-color: var(--line);
+}
+
+.article {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 148px var(--pad) 96px;
+}
+
+.article__back {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--dim);
+  transition: color .25s, transform .35s var(--ease);
+}
+.article__back svg { width: 14px; height: 14px; }
+.article__back:hover { color: var(--text); transform: translateX(-3px); }
+
+.article__meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-top: 34px;
+  font-family: var(--mono);
+  font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--dim);
+}
+.article__meta > * + *::before { content: "·"; margin-right: 10px; }
+.article__cat { color: var(--accent-2); }
+.article__cat:empty { display: none; }
+
+.article__title {
+  margin-top: 18px;
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  font-weight: 550;
+  line-height: 1.06;
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+
+.article__lede {
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.article__body {
+  margin-top: 44px;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: #cfcfd6;
+}
+.article__body > * + * { margin-top: 22px; }
+.article__body h2 {
+  margin-top: 48px;
+  font-size: 1.55rem;
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -.028em;
+  color: var(--text);
+}
+.article__body h3 {
+  margin-top: 36px;
+  font-size: 1.18rem;
+  font-weight: 550;
+  letter-spacing: -.02em;
+  color: var(--text);
+}
+.article__body strong { color: #fff; font-weight: 650; }
+.article__body em { color: var(--text); }
+.article__body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.article__body ul, .article__body ol { padding-left: 22px; list-style: disc; }
+.article__body ol { list-style: decimal; }
+.article__body li + li { margin-top: 8px; }
+.article__body li::marker { color: var(--dim); }
+.article__body blockquote {
+  margin-top: 32px;
+  padding-left: 22px;
+  border-left: 2px solid var(--line-2);
+  font-size: 19px;
+  line-height: 1.62;
+  color: var(--text);
+}
+.article__body img {
+  width: 100%; height: auto;
+  margin-top: 32px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.article__body hr {
+  height: 1px;
+  margin: 44px 0;
+  border: 0;
+  background: var(--line);
+}
+.article__body code {
+  font-family: var(--mono);
+  font-size: .86em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .06);
+  color: #ffd9b3;
+}
+.article__body pre {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow-x: auto;
+}
+.article__body pre code { padding: 0; background: none; color: inherit; font-size: 13px; line-height: 1.65; }
+
+.article__foot {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-top: 56px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1080px) {
+  .journal { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .journal { grid-template-columns: 1fr; }
+  .post-card { min-height: 0; padding: 22px; }
+  .article { padding-top: 118px; }
+  .article__body { font-size: 16px; }
+}
+
+/* ============================================================
    REDUCED MOTION
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {

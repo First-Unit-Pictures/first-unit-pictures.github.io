@@ -1,3 +1,7 @@
+---
+# The two dashes above are Jekyll front matter. They tell GitHub Pages to
+# process this file, which is what renders the journal list from _posts/.
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -48,6 +52,7 @@
 
     <nav class="nav__links" aria-label="Primary">
       <a href="#work">Work</a>
+      <a href="#journal">Journal</a>
       <a href="#studio">Studio</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#process">Process</a>
@@ -65,6 +70,7 @@
 
   <div class="nav__mobile" id="mobileMenu" hidden>
     <a href="#work">Work</a>
+    <a href="#journal">Journal</a>
     <a href="#studio">Studio</a>
     <a href="#capabilities">Capabilities</a>
     <a href="#process">Process</a>
@@ -432,6 +438,43 @@
     </div>
   </section>
 
+  <!-- ───────────────────────── JOURNAL ───────────────────────── -->
+  <!-- Every file in _posts/ named YYYY-MM-DD-title.md shows up here
+       automatically. No list to maintain, no code to touch. -->
+  <section class="section section--journal" id="journal">
+    <div class="section__head">
+      <p class="eyebrow reveal">Journal</p>
+      <h2 class="h2 reveal" data-delay="1">Notes from<br><span class="dim">the floor.</span></h2>
+      <p class="section__lede reveal" data-delay="2">
+        Production diaries, festival dispatches and craft notes from the people
+        currently making the work.
+      </p>
+    </div>
+
+{% if site.posts.size > 0 %}
+    <div class="journal">
+{% for post in site.posts %}
+      <a class="post-card reveal" href="{{ post.url | relative_url }}" data-delay="{{ forloop.index0 | modulo: 3 }}">
+        <span class="post-card__meta">
+          <span class="post-card__cat">{% if post.category or post.categories.size > 0 %}{{ post.category | default: post.categories.first }}{% endif %}</span>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+        </span>
+        <h3>{{ post.title | escape }}</h3>
+        <p>{{ post.summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 148 | escape }}</p>
+        <span class="post-card__more">Read
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+{% endfor %}
+    </div>
+{% else %}
+    <p class="journal__empty">
+      No entries yet. Add a markdown file to <code>_posts/</code> named
+      <code>YYYY-MM-DD-title.md</code> and it will appear here within a minute of publishing.
+    </p>
+{% endif %}
+  </section>
+
   <!-- ───────────────────────── CONTACT ───────────────────────── -->
   <section class="cta" id="start">
     <div class="cta__glow" aria-hidden="true"></div>
@@ -474,6 +517,7 @@
       <div>
         <h4>Studio</h4>
         <a href="#work">Work</a>
+        <a href="#journal">Journal</a>
         <a href="#studio">About</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#process">Process</a>

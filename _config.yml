@@ -1,0 +1,29 @@
+title: First Unit Pictures
+description: An international film and television production studio. Development, production, post, VFX and sound under one roof.
+url: https://firstunit.pictures
+baseurl: ""
+lang: en
+
+# Clean URLs for journal entries: /journal/principal-photography-wraps/
+permalink: /journal/:title/
+
+# A post dated today still shows up, even if the build runs before its time.
+future: true
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Every file in _posts/ gets the post layout automatically —
+# no `layout:` line needed inside the markdown file.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - vendor

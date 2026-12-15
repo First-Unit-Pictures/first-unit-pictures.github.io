@@ -1,8 +1,10 @@
 # First Unit Pictures — website
 
 Static site for **First Unit Pictures**, an international film & television production studio.
-No build step, no dependencies, no framework. Plain HTML + CSS + a 3 kB vanilla JS file.
-Every file is served exactly as it sits in this repository, so GitHub Pages can host it directly.
+One HTML page, one stylesheet, one small vanilla JS file. No framework, no dependencies.
+
+The only "build" is Jekyll, which GitHub Pages runs for you — that is what turns the
+markdown files in `_posts/` into journal entries. You never run it yourself.
 
 Domain: `https://firstunit.pictures` · Contact: `info@firstunit.pictures`
 
@@ -12,38 +14,33 @@ Domain: `https://firstunit.pictures` · Contact: `info@firstunit.pictures`
 
 ```
 .
-├── index.html              the whole page (single page, section anchors)
+├── index.html                 the whole page (single page, section anchors)
+├── _config.yml                site settings + "every post uses the post layout"
+├── _posts/
+│   └── 2026-12-15-ash-country-wraps-principal-photography.md
+├── _layouts/
+│   └── post.html              the page a journal entry is rendered into
+├── .github/workflows/pages.yml  build + deploy on every push to main
 ├── assets/
-│   ├── style.css           all styling, design tokens at the top
-│   ├── app.js              nav state, scroll reveals, counters, brief form
-│   ├── favicon.svg         browser icon
+│   ├── style.css              all styling, design tokens at the top
+│   ├── app.js                 nav state, scroll reveals, counters, brief form
+│   ├── favicon.svg            browser icon
 │   └── img/
-│       ├── work-01.svg     still — The Longest Night
-│       ├── work-02.svg     still — Ash Country
-│       ├── work-03.svg     still — Room 12
-│       ├── work-04.svg     still — Thin Ice
-│       ├── studio.svg      studio / soundstage image
-│       └── og.png          social share card (1200 × 630)
-├── CNAME                   custom domain for GitHub Pages
-├── .nojekyll               tells Pages to skip the Jekyll build
+│       ├── work-01.svg        still — The Longest Night
+│       ├── work-02.svg        still — Ash Country
+│       ├── work-03.svg        still — Room 12
+│       ├── work-04.svg        still — Thin Ice
+│       ├── studio.svg         studio / soundstage image
+│       └── og.png             social share card (1200 × 630)
+├── CNAME                      custom domain for GitHub Pages
 ├── robots.txt
-└── sitemap.xml
+└── sitemap.xml                generated from the home page + every post
 ```
 
-## 2. Preview locally
+## 2. Publishing on GitHub Pages
 
-Open `index.html` in a browser — that works. If you want a real HTTP server
-(more accurate for path handling):
-
-```bash
-python -m http.server 8899
-# then open http://127.0.0.1:8899
-```
-
-## 3. Publish on GitHub Pages
-
-**Step 1 — push this folder to a repository** (it can be the repo root or a subfolder,
-all paths inside the site are relative):
+**Step 1 — push this folder to a repository** (repo root; every path inside the site is
+relative, so a project repo works as well as `<USER>.github.io`):
 
 ```bash
 git init
@@ -54,47 +51,99 @@ git remote add origin https://github.com/<USER>/<REPO>.git
 git push -u origin main
 ```
 
-**Step 2 — turn Pages on**
+**Step 2 — set the Pages source to GitHub Actions**
 
-Repository → **Settings** → **Pages** → *Build and deployment*
+Repository → **Settings** → **Pages** → *Build and deployment* → **Source: GitHub Actions**.
 
-- **Source:** `Deploy from a branch`
-- **Branch:** `main`
-- **Folder:** `/ (root)`
-- Save.
+That is the only setting. `.github/workflows/pages.yml` is already in the repo, so the
+first push to `main` builds and publishes the site. Nothing to install, no tokens, no
+secrets.
 
-The site is live in about a minute at
-`https://<USER>.github.io/<REPO>/` (project repo) or `https://<USER>.github.io/`
-if the repository is named `<USER>.github.io`.
+After each push you can watch the run under the **Actions** tab; the deploy takes about
+a minute. Re-run it by hand any time with *Run workflow*.
 
-> If your Pages source is set to “GitHub Actions” instead, no workflow is provided here —
-> switch to “Deploy from a branch” and you are done. That is the no-build path.
+> `Deploy from a branch` also works (Pages runs the same Jekyll build there), but the
+> Actions workflow is the one wired up here and gives you build logs.
 
 **Step 3 — custom domain `firstunit.pictures`**
 
-The `CNAME` file in this repo already contains `firstunit.pictures`.
+The `CNAME` file already contains `firstunit.pictures`.
 On GitHub: Settings → Pages → **Custom domain** → `firstunit.pictures` → Save →
 tick **Enforce HTTPS** once the certificate is issued.
 
 At your DNS provider, for an apex domain:
 
-| Type  | Name | Value |
-|-------|------|-------|
-| A     | `@`  | `185.199.108.153` |
-| A     | `@`  | `185.199.109.153` |
-| A     | `@`  | `185.199.110.153` |
-| A     | `@`  | `185.199.111.153` |
-| CNAME | `www`| `<USER>.github.io` |
+| Type  | Name  | Value |
+|-------|-------|-------|
+| A     | `@`   | `185.199.108.153` |
+| A     | `@`   | `185.199.109.153` |
+| A     | `@`   | `185.199.110.153` |
+| A     | `@`   | `185.199.111.153` |
+| CNAME | `www` | `<USER>.github.io` |
 
 (AAAA records for IPv6: `2606:50c0:8000::153`, `…:8001::153`, `…:8002::153`, `…:8003::153`.)
-
-If you prefer to serve from a `www.` subdomain only, use a single
-`CNAME www → <USER>.github.io` and set the custom domain to `www.firstunit.pictures`.
 
 DNS propagation can take up to 24 hours; the HTTPS certificate is issued automatically
 after that and may take another hour.
 
-## 4. Editing content
+## 3. Writing a journal post
+
+Drop a markdown file in `_posts/`. The name **must** start with the date, and the rest of
+the name becomes the URL:
+
+```
+_posts/2026-12-15-ash-country-wraps-principal-photography.md
+     └── date ──┘└── slug → /journal/ash-country-wraps-principal-photography/
+```
+
+`_posts/any-title-datetime.md` will **not** be picked up — Jekyll only reads
+`YYYY-MM-DD-title.md`. Push the file and it appears in the Journal section of the home
+page, newest first, and gets its own page. No list to edit, no code to touch.
+
+The file starts with front matter, then ordinary markdown:
+
+```markdown
+---
+title: Ash Country wraps principal photography in Morocco
+date: 2026-12-15 09:00:00 +0000
+category: Production
+summary: Nineteen shoot days, three units and one sandstorm.
+---
+
+Nineteen shoot days across three units is not a long schedule for six hours
+of television.
+
+## What the desert taught us
+
+- Two days lost to a sandstorm
+- One location abandoned, replaced with a better one
+```
+
+| Field | Required | What it does |
+|---|---|---|
+| `title` | yes | Headline on the card and the post page |
+| `date` | yes | Sorting and the date shown; also fixes the URL date if it differs from the filename |
+| `category` | no | Small orange label on the card (`Production`, `Festival`, `Craft`…) |
+| `summary` | no | One-sentence teaser on the card; falls back to the first paragraph |
+| `image` | no | Absolute or site-relative image used as the social share image |
+
+Headings, lists, bold/italic, links, blockquotes, code and images are all styled —
+`_layouts/post.html` is the template if you ever need to change the surrounding page.
+Deleted posts are deleted; nothing else references them.
+
+## 4. Previewing locally
+
+Jekyll has to run for the journal to appear, so double-clicking `index.html` is no longer
+a faithful preview (you would see the raw Liquid tags). Two options:
+
+```bash
+gem install jekyll bundler     # once, needs Ruby
+jekyll serve                   # then open http://127.0.0.1:4000
+```
+
+or simply push and let GitHub Pages build — the run takes about a minute.
+
+## 5. Editing content
 
 Almost everything is text inside `index.html`, in the same order it appears on the page:
 
@@ -109,6 +158,7 @@ Almost everything is text inside `index.html`, in the same order it appears on t
 | Five process steps | `section#process .steps` |
 | Numbers | `section.numbers` |
 | About the studio | `section#studio` |
+| Journal list | `section#journal` (the list itself comes from `_posts/`) |
 | Contact block | `section#start` |
 | Footer | `footer.footer` |
 
@@ -138,7 +188,7 @@ has no video to play. When you have a reel:
 - Self-hosted MP4: use `<video class="tile__video" src="…" muted loop playsinline>` inside
   the `<figure>` — the figure already crops and rounds it.
 
-## 5. How the interactive parts work
+## 6. How the interactive parts work
 
 - **Brief form** — no backend and no third-party service. On submit it builds a
   `mailto:` link with the project type and text and opens the visitor's mail client.
@@ -151,7 +201,7 @@ has no video to play. When you have a reel:
 - **Scroll progress bar**, sticky nav, mobile menu, card hover spotlight — small vanilla
   JS, no libraries.
 
-## 6. Accessibility & performance notes
+## 7. Accessibility & performance notes
 
 - Semantic landmarks, labelled form controls, visible focus rings, skip link.
 - `prefers-reduced-motion` disables every animation and hides the film-grain overlay.
@@ -161,7 +211,7 @@ has no video to play. When you have a reel:
   To be fully self-contained, download the woff2 files and swap the `<link>` for
   local `@font-face` rules in `assets/style.css`.
 
-## 7. Browser support
+## 8. Browser support
 
 Current Chrome, Edge, Firefox and Safari. Uses `backdrop-filter`, CSS masking,
 `clamp()` and `:focus-visible` — all degrade gracefully; nothing depends on them for

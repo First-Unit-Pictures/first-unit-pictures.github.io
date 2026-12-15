@@ -28,18 +28,20 @@
   /* ---------- mobile menu ---------- */
   var toggle = document.getElementById("navToggle");
   var menu = document.getElementById("mobileMenu");
-  toggle.addEventListener("click", function () {
-    var open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
-    menu.hidden = open;
-  });
-  menu.addEventListener("click", function (e) {
-    if (e.target.closest("a")) {
-      toggle.setAttribute("aria-expanded", "false");
-      menu.hidden = true;
-    }
-  });
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+      menu.hidden = open;
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        toggle.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+      }
+    });
+  }
 
   /* ---------- reveal on scroll ---------- */
   var revealEls = document.querySelectorAll(".reveal");
@@ -113,7 +115,7 @@
   var note = document.getElementById("briefNote");
   var EMAIL = "info@firstunit.pictures";
 
-  form.addEventListener("submit", function (e) {
+  if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
     var body = field.value.trim();
     if (!body) {
@@ -130,7 +132,8 @@
   });
 
   /* ---------- attach button ---------- */
-  document.getElementById("attachBtn").addEventListener("click", function () {
+  var attachBtn = document.getElementById("attachBtn");
+  if (attachBtn) attachBtn.addEventListener("click", function () {
     window.location.href = "mailto:" + EMAIL +
       "?subject=" + encodeURIComponent("Material for review — First Unit Pictures") +
       "&body=" + encodeURIComponent("Please attach your script, deck or reference reel to this email.\n\n");
