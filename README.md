@@ -23,8 +23,11 @@ Domain: `https://firstunit.pictures` · Contact: `info@firstunit.pictures`
 ├── assets/
 │   ├── style.css              all styling, design tokens at the top
 │   ├── app.js                 nav state, scroll reveals, counters, menu, year
-│   ├── favicon.svg            browser icon (logo mark on a white tile)
-│   ├── logo.svg               logo for light backgrounds
+│   ├── favicon.svg            SVG favicon — red tile, white mark (light + dark chrome)
+│   ├── favicon-32.png         32 px PNG fallback for older browsers
+│   ├── apple-touch-icon.png   180 px iOS home-screen icon
+│   ├── mask-icon.svg          Safari pinned-tab mask (tinted via the <link> colour)
+│   ├── logo.svg               logo for light backgrounds (red + near-black)
 │   ├── logo-light.svg         logo for dark backgrounds (used by the site)
 │   └── img/
 │       ├── work-01.svg        still — The Longest Night
@@ -179,6 +182,25 @@ with the repo, need no network, and will not break. To use real film stills inst
 
 For the studio image, the target ratio is 4:5 on desktop and 16:10 on mobile
 (`object-fit: cover` handles the crop).
+
+### The logo and favicon
+
+The monogram is a three-path SVG, so it recolours cleanly. Two versions ship:
+
+- `assets/logo-light.svg` — red brackets `#e33a2e` with an off-white centre stroke, for
+  the dark site (header, footer and every post page).
+- `assets/logo.svg` — red `#d6241f` with a near-black centre stroke, for light
+  backgrounds (press kits, invoices, a white slide).
+- `assets/mask-icon.svg` — the mark alone in black for Safari pinned tabs; Safari
+  applies the `color` from its `<link rel="mask-icon">` tag (`#d6241f`).
+
+The favicon is a solid red tile with a white mark rather than a transparent mark, so it
+stays legible on both light and dark browser chrome. It is used at 16–32 px; the tiny
+sizes were checked, and the 32 px PNG plus 180 px Apple touch icon are there for
+browsers and devices that do not take SVG icons. If you change the brand red, update
+the `fill` values in all five files (and `--accent` in `style.css` if the UI accent
+should follow it). The social card `assets/img/og.png` also carries the mark; rebuild it
+if the logo changes substantially.
 
 ### YouTube channel and showreel
 

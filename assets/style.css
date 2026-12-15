@@ -195,11 +195,11 @@ textarea { font: inherit; }
 
 .brand { display: inline-flex; align-items: center; gap: 11px; }
 .brand__mark {
-  width: 40px; height: 25px; flex: none;
+  width: 42px; height: 27px; flex: none;
   object-fit: contain;
   transition: transform .6s var(--ease), filter .5s var(--ease);
 }
-.brand:hover .brand__mark { transform: scale(1.07); filter: drop-shadow(0 0 14px rgba(214, 36, 31, .55)); }
+.brand:hover .brand__mark { transform: scale(1.06); filter: drop-shadow(0 0 12px rgba(227, 58, 46, .45)); }
 .brand__type { display: flex; flex-direction: column; line-height: 1; }
 .brand__type strong {
   font-size: 14.5px; font-weight: 700; letter-spacing: .11em;

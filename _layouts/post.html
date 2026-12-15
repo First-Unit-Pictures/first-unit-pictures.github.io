@@ -17,6 +17,9 @@
 <meta name="twitter:title" content="{{ page.title | escape }}">
 {% if page.image %}<meta name="twitter:image" content="{{ page.image | absolute_url }}">{% endif %}
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+<link rel="mask-icon" href="{{ '/assets/mask-icon.svg' | relative_url }}" color="#d6241f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -32,7 +35,7 @@
 <header class="nav nav--solid" id="nav">
   <div class="nav__inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="First Unit Pictures — home">
-      <img class="brand__mark" src="{{ '/assets/logo-light.svg' | relative_url }}" alt="" width="613" height="370">
+      <img class="brand__mark" src="{{ '/assets/logo-light.svg' | relative_url }}" alt="" width="1078" height="700">
       <span class="brand__type">
         <strong>First Unit</strong>
         <em>Pictures</em>
