@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Desert plain at dusk with a convoy on a distant ridge">
+  <defs>
+    <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111426"/>
+      <stop offset=".38" stop-color="#2a2340"/>
+      <stop offset=".62" stop-color="#6b3a35"/>
+      <stop offset=".78" stop-color="#b4663a"/>
+      <stop offset=".88" stop-color="#e0975a"/>
+      <stop offset="1" stop-color="#f3c68c"/>
+    </linearGradient>
+    <linearGradient id="dground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5a38"/>
+      <stop offset=".25" stop-color="#5a3a28"/>
+      <stop offset=".7" stop-color="#2a1a15"/>
+      <stop offset="1" stop-color="#100a08"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".62" cy=".82" r=".34">
+      <stop offset="0" stop-color="#ffd9a3" stop-opacity=".9"/>
+      <stop offset=".3" stop-color="#ff9d4e" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dust" cx=".5" cy=".8" r=".6">
+      <stop offset="0" stop-color="#e8a86c" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#e8a86c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="b1"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="b2"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="g2">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="f2"><rect width="1600" height="900"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#f2)">
+    <rect width="1600" height="900" fill="url(#dsky)"/>
+    <ellipse cx="980" cy="640" rx="620" ry="260" fill="url(#sun)" filter="url(#b1)"/>
+
+    <!-- thin clouds -->
+    <g fill="#3a2c46" opacity=".55" filter="url(#b2)">
+      <ellipse cx="320" cy="240" rx="330" ry="16"/>
+      <ellipse cx="1180" cy="180" rx="420" ry="12"/>
+      <ellipse cx="760" cy="330" rx="500" ry="10"/>
+      <ellipse cx="1400" cy="300" rx="300" ry="8"/>
+    </g>
+    <g fill="#e79a63" opacity=".28" filter="url(#b2)">
+      <ellipse cx="900" cy="470" rx="520" ry="9"/>
+      <ellipse cx="420" cy="520" rx="300" ry="6"/>
+    </g>
+
+    <!-- far ridge -->
+    <path d="M0 566 120 548 240 560 360 536 520 556 700 540 880 558 1060 538 1240 554 1420 542 1600 560v340H0z" fill="#3a2b33" opacity=".9" filter="url(#b3)"/>
+    <path d="M0 586 160 570 320 582 480 566 640 580 820 568 1000 582 1180 570 1360 584 1600 574v326H0z" fill="#241a1e"/>
+
+    <!-- plain -->
+    <path d="M0 600h1600v300H0z" fill="url(#dground)"/>
+    <g stroke="#c98a52" stroke-opacity=".12">
+      <path d="M0 640h1600M0 690h1600M0 760h1600M0 850h1600"/>
+    </g>
+    <ellipse cx="820" cy="760" rx="900" ry="200" fill="url(#dust)"/>
+
+    <!-- convoy silhouettes on the ridge -->
+    <g fill="#0d090b">
+      <path d="M604 588l16-14 30-3 8 12 16 1v10H604z"/>
+      <path d="M676 590l14-12 26-2 6 10 14 1v9h-60z"/>
+      <path d="M744 591l12-10 22-2 5 9 12 1v8h-51z"/>
+      <path d="M806 592l10-8 18-2 4 8 10 1v7h-42z"/>
+    </g>
+    <g fill="#ffd9a3">
+      <circle cx="614" cy="592" r="2.2"/><circle cx="686" cy="593" r="2"/><circle cx="754" cy="594" r="1.8"/><circle cx="814" cy="595" r="1.6"/>
+    </g>
+    <ellipse cx="700" cy="600" rx="150" ry="10" fill="#ffcf95" opacity=".12" filter="url(#b2)"/>
+
+    <!-- dust trail -->
+    <path d="M560 596c-90 8-190 26-280 40 110-4 210-14 290-26z" fill="#c98a52" opacity=".12" filter="url(#b2)"/>
+
+    <rect width="1600" height="900" filter="url(#g2)" opacity=".14" style="mix-blend-mode:overlay"/>
+    <rect width="1600" height="900" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="60"/>
+  </g>
+</svg>

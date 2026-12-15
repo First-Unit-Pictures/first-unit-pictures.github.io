@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500" role="img" aria-label="A dark soundstage with overhead truss, volumetric light beams and a camera dolly on tracks">
+  <defs>
+    <linearGradient id="stage" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#0a1017"/>
+      <stop offset=".5" stop-color="#080d13"/>
+      <stop offset="1" stop-color="#030507"/>
+    </linearGradient>
+    <linearGradient id="beamA" x1=".5" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#ffe3bd" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#ffcf9c" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#ffcf9c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamB" x1=".5" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#bcd8f0" stop-opacity=".26"/>
+      <stop offset=".6" stop-color="#bcd8f0" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#bcd8f0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe6c6" stop-opacity=".95"/>
+      <stop offset=".3" stop-color="#ffc48a" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffb469" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stageFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1720"/>
+      <stop offset=".5" stop-color="#070b0f"/>
+      <stop offset="1" stop-color="#020406"/>
+    </linearGradient>
+    <filter id="sb1"><feGaussianBlur stdDeviation="46"/></filter>
+    <filter id="sb2"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="sb3"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="sgrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="sf"><rect width="1200" height="1500"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#sf)">
+    <rect width="1200" height="1500" fill="url(#stage)"/>
+
+    <!-- back wall panels -->
+    <g fill="#0b131a" stroke="#17242e" stroke-opacity=".8">
+      <rect x="40" y="180" width="300" height="420" rx="3"/>
+      <rect x="370" y="180" width="260" height="420" rx="3"/>
+      <rect x="660" y="180" width="330" height="420" rx="3"/>
+      <rect x="1020" y="180" width="160" height="420" rx="3"/>
+    </g>
+
+    <!-- overhead truss -->
+    <g stroke="#24343f" fill="none">
+      <path d="M0 110h1200M0 138h1200"/>
+      <path d="M20 110 90 138M150 110 220 138M280 110 350 138M410 110 480 138M540 110 610 138M670 110 740 138M800 110 870 138M930 110 1000 138M1060 110 1130 138"/>
+      <path d="M90 0v110M350 0v110M610 0v110M870 0v110M1130 0v110"/>
+    </g>
+
+    <!-- hanging fixtures -->
+    <g fill="#131d26" stroke="#2c404e" stroke-opacity=".8">
+      <rect x="196" y="150" width="52" height="64" rx="4"/>
+      <rect x="586" y="150" width="64" height="72" rx="4"/>
+      <rect x="906" y="150" width="52" height="60" rx="4"/>
+    </g>
+
+    <!-- beams -->
+    <path d="M222 214 20 1500h420L248 214z" fill="url(#beamA)"/>
+    <path d="M618 222 470 1500h360L640 222z" fill="url(#beamB)"/>
+    <path d="M932 210 900 1500h300L952 210z" fill="url(#beamA)" opacity=".7"/>
+
+    <!-- lamp glows -->
+    <ellipse cx="222" cy="212" rx="180" ry="150" fill="url(#lampGlow)" filter="url(#sb1)" opacity=".8"/>
+    <ellipse cx="618" cy="220" rx="220" ry="170" fill="url(#lampGlow)" filter="url(#sb1)" opacity=".65"/>
+    <ellipse cx="932" cy="208" rx="150" ry="130" fill="url(#lampGlow)" filter="url(#sb1)" opacity=".45"/>
+
+    <!-- haze -->
+    <rect y="420" width="1200" height="620" fill="#7f9bb0" opacity=".05" filter="url(#sb1)"/>
+
+    <!-- floor -->
+    <path d="M0 1080h1200v420H0z" fill="url(#stageFloor)"/>
+    <path d="M0 1080h1200" stroke="#2b4250" stroke-opacity=".6" stroke-width="2"/>
+    <g stroke="#3f5f70" stroke-opacity=".1">
+      <path d="M0 1160h1200M0 1260h1200M0 1380h1200"/>
+      <path d="M300 1080 150 1500M600 1080 600 1500M900 1080 1060 1500"/>
+    </g>
+
+    <!-- dolly track -->
+    <g stroke="#1b2a34" stroke-width="7" fill="none">
+      <path d="M120 1440 520 1140M260 1470 660 1170"/>
+    </g>
+    <g stroke="#38586b" stroke-opacity=".5" stroke-width="2" fill="none">
+      <path d="M120 1434 520 1134M260 1464 660 1164"/>
+    </g>
+
+    <!-- camera dolly silhouette -->
+    <g fill="#020406">
+      <path d="M430 1130l150-40 40 34-140 44z"/>
+      <rect x="500" y="1000" width="96" height="70" rx="5"/>
+      <path d="M596 1022h66l-10 26h-56z"/>
+      <rect x="470" y="1070" width="14" height="76"/>
+      <rect x="592" y="1070" width="14" height="76"/>
+      <circle cx="478" cy="1152" r="16"/><circle cx="600" cy="1152" r="16"/>
+      <path d="M404 1114l40 12-6 18-42-12z"/>
+    </g>
+    <circle cx="646" cy="1030" r="9" fill="#8fb6cd" opacity=".55"/>
+    <path d="M430 1130l150-40 40 34-140 44z" fill="none" stroke="#4d7285" stroke-opacity=".35"/>
+
+    <!-- C-stand silhouette -->
+    <g fill="#03060a" stroke="#22343f" stroke-opacity=".6">
+      <path d="M880 1140l24 0-8 250h-8z"/>
+      <path d="M854 1386l50 0 6 20h-62z"/>
+      <path d="M866 1040h56v18h-56z"/>
+      <path d="M892 1058v90" stroke-width="6"/>
+    </g>
+    <ellipse cx="892" cy="1040" rx="46" ry="12" fill="#0d161d" stroke="#2c404e" stroke-opacity=".7"/>
+
+    <!-- floor light pools -->
+    <ellipse cx="230" cy="1300" rx="260" ry="120" fill="#ffb469" opacity=".1" filter="url(#sb1)"/>
+    <ellipse cx="650" cy="1330" rx="300" ry="130" fill="#bcd8f0" opacity=".07" filter="url(#sb1)"/>
+
+    <!-- cable on floor -->
+    <path d="M0 1420c140 40 260-30 420-10s280 60 440 20" stroke="#0d151b" stroke-width="8" fill="none"/>
+
+    <!-- vignette -->
+    <rect width="1200" height="1500" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="80"/>
+    <rect width="1200" height="1500" filter="url(#sgrain)" opacity=".16" style="mix-blend-mode:overlay"/>
+  </g>
+</svg>
